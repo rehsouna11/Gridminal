@@ -5,6 +5,10 @@ Versions follow MAJOR.MINOR.PATCH. Add one line per change under Unreleased whil
 
 ## Unreleased
 
+**Geminal is now Gridminal.** Same app, clearer name. Settings, saved tabs and `~/.config/geminal` carry over on first launch.
+
+- New name, bundle id `local.gridminal`, config folder `~/.config/gridminal`
+
 ## 0.7.0 — 2026-12-11
 
 **Geminal, the grid terminal!** (formerly GridTerm). Settings, saved tabs and `~/.config/gridterm` carry over on first launch.

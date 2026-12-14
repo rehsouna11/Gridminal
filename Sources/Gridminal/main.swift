@@ -4,8 +4,8 @@ import AppKit
 UserDefaults.standard.set(["en"], forKey: "AppleLanguages")
 UserDefaults.standard.set("en_US", forKey: "AppleLocale")
 
-// Test hook: GEMINAL_SUGGEST="git ch" prints the suggestions for that line and exits.
-if let typed = ProcessInfo.processInfo.environment["GEMINAL_SUGGEST"] {
+// Test hook: GRIDMINAL_SUGGEST="git ch" prints the suggestions for that line and exits.
+if let typed = ProcessInfo.processInfo.environment["GRIDMINAL_SUGGEST"] {
     ShellIntegration.install()
     CommandIndex.shared.indexNow(path: ProcessInfo.processInfo.environment["PATH"] ?? "")
     let pwd = FileManager.default.currentDirectoryPath
@@ -23,7 +23,7 @@ if let typed = ProcessInfo.processInfo.environment["GEMINAL_SUGGEST"] {
     exit(0)
 }
 
-Migration.fromGridTerm()
+Migration.run()
 
 let app = NSApplication.shared
 let delegate = AppDelegate()

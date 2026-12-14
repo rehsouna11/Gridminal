@@ -1,13 +1,13 @@
 import AppKit
 import SwiftTerm
 
-/// Settings. Test runs (GEMINAL_SNAPSHOT) use their own store so they never touch the user's choices.
-let testMode = ProcessInfo.processInfo.environment["GEMINAL_SNAPSHOT"] != nil || ProcessInfo.processInfo.environment["GEMINAL_DEMO"] != nil
-let prefs: UserDefaults = testMode ? UserDefaults(suiteName: "local.geminal.test")! : .standard
+/// Settings. Test runs (GRIDMINAL_SNAPSHOT) use their own store so they never touch the user's choices.
+let testMode = ProcessInfo.processInfo.environment["GRIDMINAL_SNAPSHOT"] != nil || ProcessInfo.processInfo.environment["GRIDMINAL_DEMO"] != nil
+let prefs: UserDefaults = testMode ? UserDefaults(suiteName: "local.gridminal.test")! : .standard
 
 extension NSPasteboard.PasteboardType {
     /// A terminal being dragged between the sidebar and the grid.
-    static let gridPane = NSPasteboard.PasteboardType("local.geminal.pane")
+    static let gridPane = NSPasteboard.PasteboardType("local.gridminal.pane")
 }
 
 func iconButton(_ symbol: String, _ tip: String, _ target: AnyObject, _ action: Selector) -> NSButton {
@@ -114,7 +114,7 @@ final class Pane: NSView, LocalProcessTerminalViewDelegate, NSDraggingSource {
         env["LC_ALL"] = "en_US.UTF-8"
         env["LANGUAGE"] = "en"
         let shell = env["SHELL"] ?? "/bin/zsh"
-        if let demo = env["GEMINAL_DEMO_ZDOTDIR"] { env["ZDOTDIR"] = demo }   // README recordings: a neutral prompt and history
+        if let demo = env["GRIDMINAL_DEMO_ZDOTDIR"] { env["ZDOTDIR"] = demo }   // README recordings: a neutral prompt and history
         if let channel = ShellChannel(id: id) {
             self.channel = channel
             channel.onMessage = { [weak self] in self?.receive($0) }
@@ -510,7 +510,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         buildMenu()
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1200, height: 760),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "Geminal"
+        window.title = "Gridminal"
         window.isReleasedWhenClosed = false
         window.titlebarAppearsTransparent = true
 
@@ -532,33 +532,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         container.onDrop = { [weak self] id, index in if let self, let p = self.pane(id) { self.tile(p, at: index) } }
 
         let env = ProcessInfo.processInfo.environment
-        let saved = env["GEMINAL_THEME"] ?? prefs.string(forKey: "theme")
+        let saved = env["GRIDMINAL_THEME"] ?? prefs.string(forKey: "theme")
         applyTheme(library.all.first { $0.id == saved || $0.name == saved } ?? theme)
 
         window.makeKeyAndOrderFront(nil)
         focus = window.observe(\.firstResponder) { [weak self] _, _ in self?.markActive() }
-        if let dir = env["GEMINAL_DEMO_DIR"] {
+        if let dir = env["GRIDMINAL_DEMO_DIR"] {
             tile(makePane(directory: dir), at: nil)
-        } else if !snapshotMode || env["GEMINAL_RESTORE"] != nil, Settings.restoreSession, restoreSession() {} else { addPane() }
-        if let scenario = env["GEMINAL_DEMO"], let out = env["GEMINAL_DEMO_OUT"] { runDemo(scenario, to: URL(fileURLWithPath: out)) }
-        NSApp.activate(ignoringOtherApps: true)
+        } else if !snapshotMode || env["GRIDMINAL_RESTORE"] != nil, Settings.restoreSession, restoreSession() {} else { addPane() }
+        if let scenario = env["GRIDMINAL_DEMO"], let out = env["GRIDMINAL_DEMO_OUT"] { runDemo(scenario, to: URL(fileURLWithPath: out)) }
+        // Recordings stay in the background, so keys typed elsewhere never land in the demo shells.
+        if env["GRIDMINAL_DEMO"] == nil { NSApp.activate(ignoringOtherApps: true) }
         AppVersion.announceIfUpdated()
 
-        // Test hook: GEMINAL_SNAPSHOT=/path.png saves a picture of the window after launch.
-        if let path = env["GEMINAL_SNAPSHOT"] {
-            let tabs = Int(env["GEMINAL_TABS"] ?? "") ?? 4, inGrid = Int(env["GEMINAL_TILED"] ?? "") ?? 2
+        // Test hook: GRIDMINAL_SNAPSHOT=/path.png saves a picture of the window after launch.
+        if let path = env["GRIDMINAL_SNAPSHOT"] {
+            let tabs = Int(env["GRIDMINAL_TABS"] ?? "") ?? 4, inGrid = Int(env["GRIDMINAL_TILED"] ?? "") ?? 2
             for _ in 1..<tabs { _ = makePane() }
             tiled = Array(sessions.prefix(inGrid))
-            if let id = env["GEMINAL_LAYOUT"] { prefs.set(id, forKey: "layout.\(inGrid)") }
+            if let id = env["GRIDMINAL_LAYOUT"] { prefs.set(id, forKey: "layout.\(inGrid)") }
             relayout(focus: tiled.first)
-            if let fake = env["GEMINAL_FAKE_LINE"] {
+            if let fake = env["GRIDMINAL_FAKE_LINE"] {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
                     self.tiled.first?.receive("L\u{1f}\(fake.count)\u{1f}\(NSHomeDirectory())\u{1f}\(fake)")
                 }
             }
-            if env["GEMINAL_SETTINGS"] != nil { showSettings() }
+            if env["GRIDMINAL_SETTINGS"] != nil { showSettings() }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
-                let shown = env["GEMINAL_SETTINGS"] != nil ? self.settingsWindow.window! : self.window!
+                let shown = env["GRIDMINAL_SETTINGS"] != nil ? self.settingsWindow.window! : self.window!
                 let v = shown.contentView!.superview!
                 let scale = shown.backingScaleFactor
                 _ = scale
@@ -819,12 +820,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             main.addItem(item)
             return m
         }
-        let appMenu = menu("Geminal")
-        appMenu.addItem(withTitle: "About Geminal", action: #selector(showAbout), keyEquivalent: "").target = self
+        let appMenu = menu("Gridminal")
+        appMenu.addItem(withTitle: "About Gridminal", action: #selector(showAbout), keyEquivalent: "").target = self
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit Geminal", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit Gridminal", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         let edit = menu("Edit")
         edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
         edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
@@ -1197,10 +1198,19 @@ enum Capture {
 
 // MARK: - README recordings
 
-/// Scripted tours recorded to GIF: GEMINAL_DEMO=grid|autocomplete|themes GEMINAL_DEMO_OUT=file.gif (see demo/record.sh).
+nonisolated(unsafe) private var demoActivity: NSObjectProtocol?
+
+/// Scripted tours recorded to GIF: GRIDMINAL_DEMO=grid|autocomplete|themes GRIDMINAL_DEMO_OUT=file.gif (see demo/record.sh).
 extension AppDelegate {
     func runDemo(_ scenario: String, to url: URL) {
-        let recorder = GifRecorder(view: window.contentView!.superview!, width: 1100, fps: 10)
+        let env = ProcessInfo.processInfo.environment
+        // Recording runs behind other windows: keep App Nap from slowing the shells' output.
+        demoActivity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .latencyCritical], reason: "demo recording")
+        if let w = env["GRIDMINAL_DEMO_SIZE"]?.split(separator: "x").compactMap({ Double($0) }), w.count == 2 {
+            window.setContentSize(NSSize(width: w[0], height: w[1]))
+        }
+        let recorder = GifRecorder(view: window.contentView!.superview!, width: 1100, fps: 10,
+                                   framesDir: env["GRIDMINAL_DEMO_FRAMES"].map { URL(fileURLWithPath: $0) })
         var t = 0.0
         func at(_ dt: Double, _ f: @escaping () -> Void) { t += dt; DispatchQueue.main.asyncAfter(deadline: .now() + t, execute: f) }
         func type(_ p: @escaping () -> Pane?, _ s: String, speed: Double = 0.07) { for ch in s { at(speed) { p()?.demoType(String(ch)) } } }
@@ -1254,6 +1264,33 @@ extension AppDelegate {
             at(1.3) { first()?.demoPick("src/") }
             at(0.6) { first()?.demoType("\r") }
             at(1.2) {}
+        case "grid6":   // promo video: one shell grows into six, then the layouts flip
+            at(0.5) {}
+            type(first, "git log --oneline --graph -8\r", speed: 0.05)
+            let cmds = ["ls -lhgo", "cal", "git branch", "cat package.json", "git status"]
+            for (i, c) in cmds.enumerated() {
+                at(i == 0 ? 1.0 : 0.7) { self.addPane() }
+                at(1.3) {}
+                type(nth(i + 1), c + "\r", speed: 0.05)
+            }
+            at(1.4) { cycle() }
+            at(1.3) { cycle() }
+            at(1.3) { cycle() }
+            at(1.3) { if let p = nth(4)() { self.toggleZoom(p) } }
+            at(1.5) { if let p = nth(4)() { self.toggleZoom(p) } }
+            at(1.5) {}
+        case "still":   // one picture of six busy tiles: GRIDMINAL_DEMO_OUT=file.png
+            let cmds = ["git log --oneline --graph -8", "ls -lhgo", "cal", "git branch", "cat package.json", "git status"]
+            for i in 1..<cmds.count { at(i == 1 ? 1.0 : 0.6) { self.addPane() } }
+            at(2.0) {}
+            for (i, c) in cmds.enumerated() { at(0.3) { self.sessions[i].demoType(c + "\r") } }
+            at(2.5) {
+                if let rep = Capture.image(of: self.window.contentView!.superview!) {
+                    try? rep.representation(using: .png, properties: [:])?.write(to: url)
+                }
+                NSApp.terminate(nil)
+            }
+            return
         case "themes":
             at(0.4) {}
             type(first, "git log --oneline -5\r", speed: 0.06)
@@ -1285,16 +1322,33 @@ final class GifRecorder {
     private var frames: [(image: CGImage, delay: Double)] = []
     private var last: Data?
     private var timer: Timer?
+    /// GRIDMINAL_DEMO_FRAMES: full-resolution PNGs + timeline.json instead of a GIF, for the promo video.
+    private let framesDir: URL?
+    private var timeline: [[String: Any]] = [], t0 = Date(), lastPNG: Data?
+    private let io = DispatchQueue(label: "frames")
 
-    init(view: NSView, width: CGFloat, fps: Double) { self.view = view; self.width = width; self.fps = fps }
+    init(view: NSView, width: CGFloat, fps: Double, framesDir: URL? = nil) {
+        self.view = view; self.width = width; self.framesDir = framesDir; self.fps = framesDir == nil ? fps : 12
+    }
 
     func start() {
+        t0 = Date()
+        if let d = framesDir { try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true) }
         grab()
         timer = Timer.scheduledTimer(withTimeInterval: 1 / fps, repeats: true) { [weak self] _ in self?.grab() }
     }
 
     private func grab() {
         guard let rep = Capture.image(of: view), let full = rep.cgImage else { return }
+        if let dir = framesDir {
+            guard let data = full.dataProvider?.data as Data? else { return }
+            if data == lastPNG { return }
+            lastPNG = data
+            let name = String(format: "f%05d.png", timeline.count)
+            timeline.append(["t": Date().timeIntervalSince(t0), "f": name])
+            io.async { try? rep.representation(using: .png, properties: [:])?.write(to: dir.appendingPathComponent(name)) }
+            return
+        }
         let h = (CGFloat(full.height) * width / CGFloat(full.width)).rounded()
         guard let ctx = CGContext(data: nil, width: Int(width), height: Int(h), bitsPerComponent: 8, bytesPerRow: 0,
                                   space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return }
@@ -1309,6 +1363,12 @@ final class GifRecorder {
     func finish(to url: URL) {
         timer?.invalidate()
         grab()
+        if let dir = framesDir {
+            timeline.append(["t": Date().timeIntervalSince(t0), "f": ""])
+            io.sync {}
+            try? JSONSerialization.data(withJSONObject: timeline).write(to: dir.appendingPathComponent("timeline.json"))
+            return
+        }
         guard let dest = CGImageDestinationCreateWithURL(url as CFURL, "com.compuserve.gif" as CFString, frames.count, nil) else { return }
         CGImageDestinationSetProperties(dest, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
         for (i, f) in frames.enumerated() {

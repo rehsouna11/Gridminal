@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="icon/AppIcon.svg" width="128" alt="Geminal icon">
+  <img src="icon/AppIcon.svg" width="128" alt="Gridminal icon">
 </p>
 
-<h1 align="center">Geminal</h1>
+<h1 align="center">Gridminal</h1>
 
-<h3 align="center"><i>Geminal, the grid terminal!</i></h3>
+<h3 align="center"><i>Gridminal, the grid terminal!</i></h3>
 
 <p align="center">
   <b>A native macOS terminal that tiles.</b><br>
@@ -26,10 +26,10 @@
 
 <p align="center"><img src="docs/grid.gif" alt="Opening terminals into the grid, switching layouts, zooming and removing a tile"></p>
 
-Most terminals give you tabs *or* splits. Geminal gives you both, with no manual splitting:
+Most terminals give you tabs *or* splits. Gridminal gives you both, with no manual splitting:
 
 - **Every terminal lives in the sidebar.** Put any of them in the grid by clicking it or dragging it in. Drag a tile back to the sidebar, or press `⌥⌘−`, and it leaves the grid but keeps running.
-- **The layout follows the count.** Geminal works out every sensible arrangement for the number of tiles you have (rows, columns, and mixed ones like 2 + 1 or 3 + 3 + 3) and shows them all in the top bar. Pick one, or cycle with `⌘L` and `⇧⌘L`. It remembers your choice for each count.
+- **The layout follows the count.** Gridminal works out every sensible arrangement for the number of tiles you have (rows, columns, and mixed ones like 2 + 1 or 3 + 3 + 3) and shows them all in the top bar. Pick one, or cycle with `⌘L` and `⇧⌘L`. It remembers your choice for each count.
 - **Evenly split, freely resized.** Drag the gaps to resize tiles. Drag a tile onto another to swap or reorder them.
 - **Zoom when you need focus.** `⌘↩` zooms the active tile to fill the window, and pressing it again puts it back.
 - **It comes back as you left it.** Tabs, their folders, the grid and the focused tile are restored on launch.
@@ -38,7 +38,7 @@ Most terminals give you tabs *or* splits. Geminal gives you both, with no manual
 
 <p align="center"><img src="docs/autocomplete.gif" alt="Suggestions for git subcommands, branches, npm scripts, ls flags and folders while typing"></p>
 
-A drop-down under the cursor as you type, much like an editor, while the shell stays a real shell. Geminal combines several sources and ranks them by what *you* use most:
+A drop-down under the cursor as you type, much like an editor, while the shell stays a real shell. Gridminal combines several sources and ranks them by what *you* use most:
 
 | What you type | What you get |
 | --- | --- |
@@ -52,13 +52,13 @@ A drop-down under the cursor as you type, much like an editor, while the shell s
 
 `↑` `↓` move through the list, `Tab` accepts, `Return` accepts once you've moved (otherwise it runs the line as usual), and `Esc` closes it. Turn it off with `⌘;` or in Settings.
 
-**How it reads your line:** Geminal starts zsh with a small `ZDOTDIR` of its own that loads **your own dotfiles unchanged** and then adds a few ZLE hooks. They report the buffer, cursor and folder through a private FIFO. Your `.zshrc` is never edited, and history stays in your usual file.
+**How it reads your line:** Gridminal starts zsh with a small `ZDOTDIR` of its own that loads **your own dotfiles unchanged** and then adds a few ZLE hooks. They report the buffer, cursor and folder through a private FIFO. Your `.zshrc` is never edited, and history stays in your usual file.
 
 ## Themes
 
 <p align="center"><img src="docs/themes.gif" alt="Switching between Tokyo Night, Dracula, Catppuccin, GitHub Light, Nord and One Dark Pro"></p>
 
-Geminal uses **VS Code themes**. Twelve popular ones are built in, including Tokyo Night (the default), Dracula, One Dark Pro, Catppuccin, Nord, Gruvbox and GitHub. Any theme extension installed in VS Code, Cursor, Windsurf or VSCodium shows up in the Theme menu automatically. You can also drop a theme `.json` into `~/.config/geminal/themes`.
+Gridminal uses **VS Code themes**. Twelve popular ones are built in, including Tokyo Night (the default), Dracula, One Dark Pro, Catppuccin, Nord, Gruvbox and GitHub. Any theme extension installed in VS Code, Cursor, Windsurf or VSCodium shows up in the Theme menu automatically. You can also drop a theme `.json` into `~/.config/gridminal/themes`.
 
 ## Everything else
 
@@ -70,20 +70,20 @@ Geminal uses **VS Code themes**. Twelve popular ones are built in, including Tok
 
 ## Install
 
-**Download:** get `Geminal-x.y.z.zip` from the [latest release](https://github.com/rehsouna11/Geminal/releases/latest), unzip it and move `Geminal.app` to Applications. The build is universal (Apple Silicon and Intel) and runs on macOS 13 or later.
+**Download:** get `Gridminal-x.y.z.zip` from the [latest release](https://github.com/rehsouna11/Gridminal/releases/latest), unzip it and move `Gridminal.app` to Applications. The build is universal (Apple Silicon and Intel) and runs on macOS 13 or later.
 
-> **First launch:** Geminal isn't notarized by Apple yet, so macOS blocks the first open. Open it once, then go to **System Settings ▸ Privacy & Security** and click **Open Anyway**. Or run this once in Terminal:
+> **First launch:** Gridminal isn't notarized by Apple yet, so macOS blocks the first open. Open it once, then go to **System Settings ▸ Privacy & Security** and click **Open Anyway**. Or run this once in Terminal:
 >
 > ```bash
-> xattr -dr com.apple.quarantine /Applications/Geminal.app
+> xattr -dr com.apple.quarantine /Applications/Gridminal.app
 > ```
 
 **Build from source:**
 
 ```bash
-git clone https://github.com/rehsouna11/Geminal.git
-cd Geminal
-./build.sh            # builds Geminal.app and installs it to /Applications
+git clone https://github.com/rehsouna11/Gridminal.git
+cd Gridminal
+./build.sh            # builds Gridminal.app and installs it to /Applications
 ```
 
 To build without installing, use `NO_INSTALL=1 ./build.sh`. You need Xcode or the Swift 6 toolchain. `./package.sh` makes the universal release zip. Autocomplete needs zsh, the macOS default shell.
@@ -104,8 +104,8 @@ To build without installing, use `NO_INSTALL=1 ./build.sh`. You need Xcode or th
 
 ## Make it yours
 
-- **Themes:** put any VS Code theme `.json` in `~/.config/geminal/themes`, then use Theme ▸ Reload Themes (`⌘R`).
-- **Completions:** add or override command specs in `~/.config/geminal/completions/*.json`, in the same format as [`Resources/completions.json`](Resources/completions.json):
+- **Themes:** put any VS Code theme `.json` in `~/.config/gridminal/themes`, then use Theme ▸ Reload Themes (`⌘R`).
+- **Completions:** add or override command specs in `~/.config/gridminal/completions/*.json`, in the same format as [`Resources/completions.json`](Resources/completions.json):
 
 ```json
 {
@@ -123,7 +123,7 @@ To build without installing, use `NO_INSTALL=1 ./build.sh`. You need Xcode or th
 
 ## 🛠 Build it with me
 
-Geminal started as a personal tool and has grown fast. I'd love to turn it into **the** tiling terminal for macOS, and I'm looking for people who want to build it together. Every kind of help is welcome: code, design, testing, ideas, or just telling me what annoys you.
+Gridminal started as a personal tool and has grown fast. I'd love to turn it into **the** tiling terminal for macOS, and I'm looking for people who want to build it together. Every kind of help is welcome: code, design, testing, ideas, or just telling me what annoys you.
 
 ### Where help is wanted
 
@@ -140,7 +140,7 @@ Geminal started as a personal tool and has grown fast. I'd love to turn it into 
 ### Getting started
 
 ```bash
-NO_INSTALL=1 ./build.sh && open Geminal.app
+NO_INSTALL=1 ./build.sh && open Gridminal.app
 ```
 
 The code is small and plain AppKit:
@@ -157,8 +157,8 @@ The code is small and plain AppKit:
 
 Some tools make the dev loop fast:
 
-- `GEMINAL_SUGGEST="git ch" ./Geminal.app/Contents/MacOS/Geminal` prints the suggestions for a line and exits.
-- `GEMINAL_SNAPSHOT=/tmp/shot.png GEMINAL_TABS=4 GEMINAL_TILED=3 ./Geminal.app/Contents/MacOS/Geminal` saves a picture of the window and exits.
+- `GRIDMINAL_SUGGEST="git ch" ./Gridminal.app/Contents/MacOS/Gridminal` prints the suggestions for a line and exits.
+- `GRIDMINAL_SNAPSHOT=/tmp/shot.png GRIDMINAL_TABS=4 GRIDMINAL_TILED=3 ./Gridminal.app/Contents/MacOS/Gridminal` saves a picture of the window and exits.
 - `./demo/record.sh` re-records the GIFs in this README, using a throwaway project, prompt and history.
 
 ### How we work
@@ -175,7 +175,7 @@ Pick something from the table, open an issue saying you're on it, and let's talk
 ## Credits
 
 - [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) by Miguel de Icaza (MIT), the terminal engine
-- The authors of the VS Code themes Geminal ships with
+- The authors of the VS Code themes Gridminal ships with
 - zsh's completion system, which does the heavy lifting for thousands of tools
 
 ## License

@@ -38,7 +38,7 @@ enum Settings {
     }()
 }
 
-/// Geminal ▸ Settings… (⌘,). Every change applies at once.
+/// Gridminal ▸ Settings… (⌘,). Every change applies at once.
 final class SettingsWindow: NSWindowController {
     var onFont: (() -> Void)?
     var onTheme: ((Theme) -> Void)?
@@ -163,15 +163,17 @@ final class SettingsWindow: NSWindowController {
     @objc private func newTabChanged() { Settings.newTabsInCurrentFolder = newTabPopup.indexOfSelectedItem == 0 }
 }
 
-/// Geminal was called GridTerm: carry over its settings, saved tabs and theme/completion folders once.
+/// Gridminal was called Geminal, and GridTerm before that: carry over settings, saved tabs and folders once.
 enum Migration {
-    static func fromGridTerm() {
+    static func run() {
         let d = UserDefaults.standard
-        guard !testMode, !d.bool(forKey: "migrated.gridterm") else { return }
-        if let old = d.persistentDomain(forName: "local.gridterm") {
+        guard !testMode, !d.bool(forKey: "migrated.geminal") else { return }
+        for domain in ["local.geminal", "local.gridterm"] {
+            guard let old = d.persistentDomain(forName: domain) else { continue }
             for (key, value) in old where d.object(forKey: key) == nil {
                 if key == "theme", let id = value as? String {
-                    d.set(id.replacingOccurrences(of: "GridTerm Dark", with: "Geminal Dark"), forKey: key)
+                    d.set(id.replacingOccurrences(of: "GridTerm Dark", with: "Gridminal Dark")
+                            .replacingOccurrences(of: "Geminal Dark", with: "Gridminal Dark"), forKey: key)
                 } else {
                     d.set(value, forKey: key)
                 }
@@ -179,10 +181,11 @@ enum Migration {
         }
         let fm = FileManager.default
         let home = URL(fileURLWithPath: NSHomeDirectory())
-        let oldConfig = home.appendingPathComponent(".config/gridterm"), newConfig = home.appendingPathComponent(".config/geminal")
-        if fm.fileExists(atPath: oldConfig.path), !fm.fileExists(atPath: newConfig.path) {
-            try? fm.moveItem(at: oldConfig, to: newConfig)
+        let newConfig = home.appendingPathComponent(".config/gridminal")
+        for old in [".config/geminal", ".config/gridterm"] {
+            let url = home.appendingPathComponent(old)
+            if fm.fileExists(atPath: url.path), !fm.fileExists(atPath: newConfig.path) { try? fm.moveItem(at: url, to: newConfig) }
         }
-        d.set(true, forKey: "migrated.gridterm")
+        d.set(true, forKey: "migrated.geminal")
     }
 }

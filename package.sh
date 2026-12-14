@@ -1,11 +1,11 @@
 #!/bin/sh
-# Builds a universal Geminal.app and zips it for GitHub Releases: dist/Geminal-<version>.zip
+# Builds a universal Gridminal.app and zips it for GitHub Releases: dist/Gridminal-<version>.zip
 set -e
 cd "$(dirname "$0")"
 UNIVERSAL=1 NO_INSTALL=1 ./build.sh
 mkdir -p dist
-ZIP=dist/Geminal-$(cat VERSION).zip
+ZIP=dist/Gridminal-$(cat VERSION).zip
 rm -f "$ZIP"
-ditto -c -k --sequesterRsrc --keepParent Geminal.app "$ZIP"
-lipo -archs Geminal.app/Contents/MacOS/Geminal
+ditto -c -k --sequesterRsrc --keepParent Gridminal.app "$ZIP"
+lipo -archs Gridminal.app/Contents/MacOS/Gridminal
 echo "$ZIP  $(du -h "$ZIP" | cut -f1)"

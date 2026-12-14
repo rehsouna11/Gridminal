@@ -29,7 +29,7 @@ enum AppVersion {
     static func showAbout() {
         NSApp.activate(ignoringOtherApps: true)
         NSApp.orderFrontStandardAboutPanel(options: [
-            .applicationName: "Geminal",
+            .applicationName: "Gridminal",
             .applicationVersion: version,
             .version: "Build \(build)",
             .credits: changelog(),

@@ -2,7 +2,7 @@ import AppKit
 import SwiftTerm
 
 /// A terminal theme. Its file format is a VS Code color theme (.json), so any VS Code
-/// theme works: Geminal reads `terminal.*` colors and falls back to editor colors.
+/// theme works: Gridminal reads `terminal.*` colors and falls back to editor colors.
 struct Theme {
     var id: String
     var name: String
@@ -54,7 +54,7 @@ struct Theme {
 enum ThemeSource: String { case builtIn = "Built-in", vscode = "VS Code Extensions", user = "My Themes" }
 
 struct ThemeLibrary {
-    static let folder = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".config/geminal/themes")
+    static let folder = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".config/gridminal/themes")
     static let extensionFolders = [".vscode/extensions", ".cursor/extensions", ".antigravity/extensions",
                                    ".windsurf/extensions", ".vscode-oss/extensions"]
         .map { URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent($0) }
@@ -73,7 +73,7 @@ struct ThemeLibrary {
         return lib
     }
 
-    /// Any VS Code theme .json dropped in ~/.config/geminal/themes.
+    /// Any VS Code theme .json dropped in ~/.config/gridminal/themes.
     private static func loadFolder() -> [Theme] {
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
         return files.filter { ["json", "jsonc"].contains($0.pathExtension) }
@@ -187,7 +187,7 @@ enum BuiltInThemes {
     }
 
     static let all: [Theme] = [
-        make("Geminal Dark", bg: "#171717", fg: "#e6e6e6", cursor: "#e6e6e6", selection: "#3a3d41", accent: "#0a84ff", Theme.defaultAnsi),
+        make("Gridminal Dark", bg: "#171717", fg: "#e6e6e6", cursor: "#e6e6e6", selection: "#3a3d41", accent: "#0a84ff", Theme.defaultAnsi),
         make("Dracula", bg: "#282a36", fg: "#f8f8f2", cursor: "#f8f8f2", selection: "#44475a", accent: "#bd93f9",
              ["#21222c", "#ff5555", "#50fa7b", "#f1fa8c", "#bd93f9", "#ff79c6", "#8be9fd", "#f8f8f2",
               "#6272a4", "#ff6e6e", "#69ff94", "#ffffa5", "#d6acff", "#ff92df", "#a4ffff", "#ffffff"]),

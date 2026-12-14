@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Builds a throwaway project, prompt and history for the README recordings, so nothing personal is filmed.
 set -e
-D=${GEMINAL_DEMO_ROOT:-/tmp/geminal-demo}
+D=${GRIDMINAL_DEMO_ROOT:-/tmp/gridminal-demo}
 rm -rf $D && mkdir -p $D/zdotdir $D/acme-web
 cat > $D/zdotdir/.zshrc <<'RC'
 PROMPT='%F{blue}%1~%f %F{magenta}❯%f '
