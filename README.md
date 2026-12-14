@@ -20,6 +20,13 @@
   <img src="https://img.shields.io/badge/contributions-welcome-brightgreen">
 </p>
 
+<p align="center">
+  <a href="https://github.com/rehsouna11/Gridminal/releases/download/v0.7.1/gridminal-promo.mp4">
+    <img src="docs/promo.gif" width="720" alt="Gridminal promo: terminals tiling into a grid, then autocomplete suggesting commands">
+  </a><br>
+  <sub>▶ <a href="https://github.com/rehsouna11/Gridminal/releases/download/v0.7.1/gridminal-promo.mp4">Watch the full video with sound (35 s)</a></sub>
+</p>
+
 ---
 
 ## The grid
